@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/*
+ * Paleta y tipografías del diseño aprobado. Se exponen como @theme para que
+ * Tailwind genere utilidades (bg-fondo, text-acento, font-titulo, etc.) y
+ * queden disponibles en cualquier componente sin repetir valores hex.
+ */
+@theme {
+  --color-fondo: #0e1116;
+  --color-tarjeta: #12161c;
+  --color-borde: #232933;
+  --color-texto: #e6e8eb;
+  --color-texto-secundario: #c4c9d0;
+  --color-acento: #5ec4ae;
+
+  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, sans-serif;
+  --font-etiqueta: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-texto);
+}
