@@ -1,6 +1,7 @@
 export interface Periodo {
+  /** Formato "AAAA-MM", o "AAAA" si no se conoce el mes. */
   inicio: string
-  /** Si no hay fin, se interpreta como el puesto/rol actual. */
+  /** Mismo formato que inicio. Si no hay fin, se interpreta como "actualidad". */
   fin?: string
 }
 
