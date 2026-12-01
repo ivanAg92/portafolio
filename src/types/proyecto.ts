@@ -2,12 +2,37 @@ import type { Periodo } from './experiencia'
 
 export type EstadoProyecto = 'destacado' | 'en-construccion' | 'publicado'
 
+export interface NodoArquitectura {
+  id: string
+  etiqueta: string
+  descripcion?: string
+}
+
+/** Columna del diagrama (ej. "Cliente", "Servicios", "Datos"). */
+export interface CapaArquitectura {
+  titulo: string
+  nodos: NodoArquitectura[]
+}
+
+export interface ConexionArquitectura {
+  /** id de NodoArquitectura */
+  desde: string
+  /** id de NodoArquitectura */
+  hacia: string
+  etiqueta?: string
+}
+
+export interface Arquitectura {
+  capas: CapaArquitectura[]
+  conexiones: ConexionArquitectura[]
+}
+
 export interface CasoDeEstudio {
   rol: string
   periodo: Periodo
   version?: string
   problema: string
-  arquitectura: string
+  arquitectura: Arquitectura
   decisiones: string[]
   aprendizajes: string[]
   siguientesPasos: string[]

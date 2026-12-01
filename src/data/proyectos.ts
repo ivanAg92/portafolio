@@ -18,8 +18,39 @@ export const proyectos: Proyecto[] = [
       version: 'v0.2.1',
       problema:
         'Quería controlar mis gastos por categoría con periodos reales —quincenas de nómina, rangos libres— y apartar dinero para metas sin perder la cuenta de lo que entra y sale. Y quería construirlo como se construye en la industria: servicios independientes, autenticación real y despliegue en la nube.',
-      arquitectura:
-        'Frontend en React que habla con tres servicios independientes: usuarios, presupuestos y transacciones, todos validando el mismo JWT. El servicio de presupuestos reenvía ese JWT al llamar al de transacciones. Cada servicio tiene su propia base PostgreSQL, versionada con Flyway.',
+      arquitectura: {
+        capas: [
+          {
+            titulo: 'Cliente',
+            nodos: [{ id: 'frontend', etiqueta: 'Frontend', descripcion: 'React' }],
+          },
+          {
+            titulo: 'Servicios',
+            nodos: [
+              { id: 'usuarios', etiqueta: 'usuarios' },
+              { id: 'presupuestos', etiqueta: 'presupuestos' },
+              { id: 'transacciones', etiqueta: 'transacciones' },
+            ],
+          },
+          {
+            titulo: 'Datos',
+            nodos: [
+              { id: 'bd-usuarios', etiqueta: 'PostgreSQL', descripcion: 'usuarios · Flyway' },
+              { id: 'bd-presupuestos', etiqueta: 'PostgreSQL', descripcion: 'presupuestos · Flyway' },
+              { id: 'bd-transacciones', etiqueta: 'PostgreSQL', descripcion: 'transacciones · Flyway' },
+            ],
+          },
+        ],
+        conexiones: [
+          { desde: 'frontend', hacia: 'usuarios', etiqueta: 'JWT' },
+          { desde: 'frontend', hacia: 'presupuestos', etiqueta: 'JWT' },
+          { desde: 'frontend', hacia: 'transacciones', etiqueta: 'JWT' },
+          { desde: 'presupuestos', hacia: 'transacciones', etiqueta: 'reenvía JWT' },
+          { desde: 'usuarios', hacia: 'bd-usuarios' },
+          { desde: 'presupuestos', hacia: 'bd-presupuestos' },
+          { desde: 'transacciones', hacia: 'bd-transacciones' },
+        ],
+      },
       decisiones: [
         'JWT validado en cada servicio: un solo emisor; los demás verifican la firma localmente, sin un punto único de falla en cada petición.',
         'Degradar al leer, rechazar al escribir: si un resumen no puede calcularse responde calculoDisponible: false en vez de un 0 engañoso; un retiro sin saldo verificable se rechaza (503).',

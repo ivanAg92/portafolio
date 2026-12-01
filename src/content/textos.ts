@@ -11,6 +11,7 @@ interface Textos {
     enConstruccion: string
     verRepositorio: string
     verDemo: string
+    demoNoDisponible: string
     verCasoDeEstudio: string
     volver: string
   }
@@ -20,6 +21,24 @@ interface Textos {
     proyectos: string
     habilidades: string
     contacto: string
+  }
+  casoDeEstudio: {
+    ficha: {
+      rol: string
+      periodo: string
+      stack: string
+      version: string
+    }
+    elProblema: string
+    arquitectura: string
+    decisionesTecnicas: string
+    loQueAprendi: string
+    siguientesPasos: string
+  }
+  error404: {
+    titulo: string
+    mensaje: string
+    volver: string
   }
 }
 
@@ -34,8 +53,9 @@ const es: Textos = {
     enConstruccion: 'En construcción',
     verRepositorio: 'Ver repositorio',
     verDemo: 'Ver demo',
-    verCasoDeEstudio: 'Ver caso de estudio',
-    volver: 'Volver a proyectos',
+    demoNoDisponible: 'Demo no disponible',
+    verCasoDeEstudio: 'Leer caso de estudio',
+    volver: 'Volver al portafolio',
   },
   secciones: {
     sobreMi: 'Sobre mí',
@@ -43,6 +63,24 @@ const es: Textos = {
     proyectos: 'Proyectos',
     habilidades: 'Habilidades',
     contacto: 'Contacto',
+  },
+  casoDeEstudio: {
+    ficha: {
+      rol: 'Rol',
+      periodo: 'Periodo',
+      stack: 'Stack',
+      version: 'Versión',
+    },
+    elProblema: 'El problema',
+    arquitectura: 'Arquitectura',
+    decisionesTecnicas: 'Decisiones técnicas',
+    loQueAprendi: 'Lo que aprendí',
+    siguientesPasos: 'Siguientes pasos',
+  },
+  error404: {
+    titulo: 'Página no encontrada',
+    mensaje: 'El proyecto que buscas no existe o todavía no tiene caso de estudio.',
+    volver: 'Ir al inicio',
   },
 }
 
