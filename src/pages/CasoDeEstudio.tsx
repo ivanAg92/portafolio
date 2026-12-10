@@ -4,6 +4,7 @@ import { useTextos } from '../content/textos'
 import { formatearPeriodo } from '../lib/fechas'
 import { resolverCaptura } from '../lib/imagenes'
 import DiagramaArquitectura from '../components/DiagramaArquitectura'
+import BotonTema from '../components/BotonTema'
 import NoEncontrado from './NoEncontrado'
 
 function CasoDeEstudio() {
@@ -56,6 +57,7 @@ function CasoDeEstudio() {
               {t.proyectos.verDemo}
             </span>
           )}
+          <BotonTema />
         </div>
       </div>
 

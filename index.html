@@ -5,6 +5,24 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portafolio</title>
+    <script>
+      // Se ejecuta antes de pintar la página (bloqueante, sin type="module"
+      // ni defer) para fijar data-theme en <html> antes del primer frame y
+      // evitar el "flash" de un tema para luego saltar al otro. La misma
+      // lógica vive en src/hooks/useTema.ts (resolverTemaInicial): deben
+      // coincidir para que React nunca "corrija" lo que este script ya hizo.
+      ;(function () {
+        var CLAVE = 'portafolio-tema'
+        var guardado = localStorage.getItem(CLAVE)
+        var tema =
+          guardado === 'light' || guardado === 'dark'
+            ? guardado
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        document.documentElement.setAttribute('data-theme', tema)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

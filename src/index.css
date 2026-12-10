@@ -10,18 +10,41 @@
  * Paleta y tipografías del diseño aprobado. Se exponen como @theme para que
  * Tailwind genere utilidades (bg-fondo, text-acento, font-titulo, etc.) y
  * queden disponibles en cualquier componente sin repetir valores hex.
+ *
+ * Estos valores son el tema CLARO (el caso base, sin atributo). El bloque
+ * [data-theme='dark'] de abajo redefine las mismas variables para el tema
+ * oscuro. Los componentes solo conocen los nombres (bg-fondo, text-acento),
+ * nunca los hex, así que cambiar de tema jamás requiere tocar un componente.
  */
 @theme {
+  --color-fondo: #f8f5f0;
+  --color-tarjeta: #ffffff;
+  --color-borde: #e3ded4;
+  --color-texto: #14171b;
+  --color-texto-secundario: #585b60;
+  --color-acento: #0f766e;
+  /* Texto/iconos sobre un fondo de acento (botones rellenos). */
+  --color-sobre-acento: #ffffff;
+
+  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, sans-serif;
+  --font-etiqueta: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/*
+ * data-theme lo fija un script inline en index.html antes del primer
+ * pintado (evita el parpadeo claro/oscuro) y lo actualiza useTema() al
+ * alternar el botón del header. Al vivir las variables aquí y no en cada
+ * componente, cambiar este único atributo en <html> repinta todo el sitio.
+ */
+[data-theme='dark'] {
   --color-fondo: #0e1116;
   --color-tarjeta: #12161c;
   --color-borde: #232933;
   --color-texto: #e6e8eb;
   --color-texto-secundario: #c4c9d0;
   --color-acento: #5ec4ae;
-
-  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
-  --font-texto: 'Inter', system-ui, sans-serif;
-  --font-etiqueta: 'JetBrains Mono', ui-monospace, monospace;
+  --color-sobre-acento: #0e1116;
 }
 
 body {
@@ -30,4 +53,12 @@ body {
   background-color: var(--color-fondo);
   color: var(--color-texto);
   font-family: var(--font-texto);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
 }
