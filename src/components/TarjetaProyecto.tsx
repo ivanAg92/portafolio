@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Proyecto } from '../types/proyecto'
 import { useTextos } from '../content/textos'
 import { resolverCaptura } from '../lib/imagenes'
+import Boton from './Boton'
 
 interface Props {
   proyecto: Proyecto
@@ -47,31 +48,25 @@ function TarjetaProyecto({ proyecto, destacada = false }: Props) {
           ))}
         </ul>
         {!enConstruccion && (
-          <div className="mt-2 flex flex-wrap gap-4 text-sm">
+          <div className="mt-2 flex flex-wrap gap-3">
             {proyecto.repoUrl && (
-              <a
-                href={proyecto.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-acento hover:underline"
-              >
+              <Boton as="a" href={proyecto.repoUrl} target="_blank" rel="noreferrer">
                 {t.proyectos.verRepositorio}
-              </a>
+              </Boton>
             )}
             {proyecto.demoUrl && (
-              <a
-                href={proyecto.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-acento hover:underline"
-              >
+              <Boton as="a" href={proyecto.demoUrl} target="_blank" rel="noreferrer">
                 {t.proyectos.verDemo}
-              </a>
+              </Boton>
             )}
             {proyecto.casoDeEstudio && (
-              <Link to={`/proyectos/${proyecto.slug}`} className="text-acento hover:underline">
+              <Boton
+                as={Link}
+                to={`/proyectos/${proyecto.slug}`}
+                variante={destacada ? 'primario' : 'secundario'}
+              >
                 {t.proyectos.verCasoDeEstudio}
-              </Link>
+              </Boton>
             )}
           </div>
         )}

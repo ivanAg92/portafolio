@@ -7,6 +7,9 @@ interface Textos {
     proyectos: string
     contacto: string
   }
+  hero: {
+    verProyectos: string
+  }
   proyectos: {
     enConstruccion: string
     verRepositorio: string
@@ -48,6 +51,9 @@ const es: Textos = {
     experiencia: 'Experiencia',
     proyectos: 'Proyectos',
     contacto: 'Contacto',
+  },
+  hero: {
+    verProyectos: 'Ver proyectos',
   },
   proyectos: {
     enConstruccion: 'En construcción',
